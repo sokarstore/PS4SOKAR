@@ -4,19 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PS4SOKAR HOST 9.00 | SOKAR STORE</title>
-  
-  <!-- استدعاء ملفات المحرك البرمجي من مجلدك -->
-  <script src="int64.js"></script>
-  <script src="rop.js"></script>
-  <script src="kexploit.js"></script>
-  <script src="webkit.js"></script>
-
   <style>
     :root { --gold: #ffcc55; --bg-glass: rgba(0, 0, 0, 0.9); }
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: url('sokar-logo.png') no-repeat center center fixed;
+      background: url('image.jpg') no-repeat center center fixed;
       background-size: cover;
       font-family: 'Segoe UI', Tahoma, sans-serif;
       color: white;
@@ -53,92 +46,91 @@
       background: var(--gold); color: #000;
       padding: 8px 30px; border-radius: 50px;
       font-weight: bold; font-size: 1.3rem;
-      margin-bottom: 30px; display: inline-block;
+      margin-bottom: 20px; display: inline-block;
     }
 
-    #status-container {
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 20px; padding: 25px; margin-bottom: 30px;
+    #console {
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      text-align: left;
+      direction: ltr;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 18px 20px;
+      border-radius: 14px;
+      white-space: pre-wrap;
+      height: 250px;
+      overflow-y: auto;
+      line-height: 1.5;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 20px;
     }
-
-    #status-text { font-size: 1.5rem; font-weight: bold; color: var(--gold); }
-
-    .loader {
-      border: 4px solid #333; border-top: 4px solid var(--gold);
-      border-radius: 50%; width: 40px; height: 40px;
-      animation: spin 1s linear infinite;
-      margin: 15px auto; display: none;
-    }
-
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-    .btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
 
     .btn {
       background: #111; border: 1px solid #444; color: white;
-      padding: 20px; border-radius: 20px; cursor: pointer;
+      padding: 16px 40px; border-radius: 20px; cursor: pointer;
       font-weight: bold; font-size: 1.1rem; transition: 0.3s;
     }
 
     .btn:hover { background: var(--gold); color: #000; transform: translateY(-5px); }
-    .btn-active { border: 2px solid var(--gold); background: rgba(255,204,85,0.1); }
+    .btn-active { border: 2px solid var(--gold); background: rgba(255, 204, 85, 0.1); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
     footer { margin-top: 30px; font-size: 0.8rem; color: #666; }
   </style>
-
-  <script>
-    // هذه الوظائف يتم استدعاؤها تلقائياً من ملفات الـ JS الأصلية (pOOBs4)
-    function allset() {
-      document.getElementById("loader").style.display = "none";
-      document.getElementById("status-text").innerHTML = "✅ تم التعديل بنجاح! <br> استمتع بألعابك.";
-    }
-
-    function awaitpl() {
-      document.getElementById("loader").style.display = "none";
-      document.getElementById("status-text").innerHTML = "🚀 في انتظار البايلود... <br> (Awaiting Payload)";
-    }
-
-    // تشغيل الثغرة عند الضغط على الزر
-    function start_exploit() {
-      document.getElementById("loader").style.display = "block";
-      document.getElementById("status-text").innerHTML = "جاري تفعيل الثغرة.. يرجى الانتظار";
-      
-      // تشغيل وظيفة الـ POC الموجودة في ملف webkit.js
-      setTimeout(function(){
-        try {
-          poc(); 
-        } catch(e) {
-          document.getElementById("status-text").innerHTML = "❌ حدث خطأ.. أعد تشغيل الصفحة";
-        }
-      }, 500);
-    }
-  </script>
 </head>
 <body>
+  <script>
+    if (window.applicationCache.status === 0) {
+      window.location.replace("cache.html");
+    }
+  </script>
+
+  <script src="payload.js"></script>
 
   <div class="main-card">
     <h1 class="logo-title">PS4SOKAR</h1>
     <div class="phone-tag">📞 01000291852</div>
 
-    <div id="status-container">
-      <div id="status-text">اضغط أدناه لتفعيل تعديلة 9.00</div>
-      <div id="loader" class="loader"></div>
-    </div>
+    <pre id="console"></pre>
 
-    <div class="btn-grid">
-      <!-- الزر الرئيسي لتشغيل الثغرة -->
-      <button class="btn btn-active" onclick="start_exploit()">🥇 تفعيل GoldHEN v2.4b16</button>
-      
-      <!-- الأزرار الأخرى كشكل حالياً لأن التعديل يجب أن يتم أولاً -->
-      <button class="btn" onclick="alert('فعل GoldHEN أولاً')">📁 FTP Server</button>
-      <button class="btn" onclick="alert('فعل GoldHEN أولاً')">🎮 برامج الغش</button>
-    </div>
+    <button class="btn btn-active" id="runBtn">🥇 تشغيل الإكسبلويت</button>
 
     <footer>
       SOKAR STORE - THE BEST PS4 SOLUTIONS <br>
-      © 2024 Powered by Sokar Store
+      &copy; 2024 Powered by Sokar Store
     </footer>
   </div>
 
+  <script type="module">
+    const runBtn = document.getElementById('runBtn');
+    const consoleEl = document.getElementById('console');
+
+    function log(msg = '') {
+      consoleEl.append(msg + '\n');
+    }
+
+    runBtn.addEventListener('click', async () => {
+      runBtn.disabled = true;
+      runBtn.textContent = '⏳ جاري التشغيل...';
+      log('PS4SOKAR Engine v2.0');
+      log('Target: PS4 Firmware 9.00');
+
+      if (!window.pld) {
+        log('⏳ انتظار تحميل البايلود...');
+        await new Promise(resolve => {
+          const check = setInterval(() => {
+            if (window.pld) { clearInterval(check); resolve(); }
+          }, 50);
+        });
+      }
+      log('✅ payload.bin جاهز');
+
+      import('./alert.mjs').catch(e => {
+        log('❌ خطأ: ' + (e.message || e));
+        runBtn.disabled = false;
+        runBtn.textContent = '🔄 إعادة المحاولة';
+      });
+    });
+  </script>
 </body>
 </html>
